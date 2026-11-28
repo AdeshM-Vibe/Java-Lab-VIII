@@ -21,9 +21,25 @@ header .theme-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .menu-toggle[aria-expanded="true"] .close-icon{display:block}
 .menu-toggle:focus-visible{outline:2px solid white;outline-offset:2px}
 #nav button{min-height:44px}
-@media not all and (min-width:1024px){#nav{display:none}#nav.is-open{display:flex;flex-direction:column;overflow:visible}#nav button{white-space:normal}}
+/* RWD-04: off-canvas navigation */
+:root{--drawer-width:320px;--drawer-duration:250ms;--drawer-z-index:120;--backdrop-z-index:110}
+#nav-drawer{min-width:0}
+.drawer-header,#drawer-backdrop{display:none}
+@media not all and (min-width:1024px){
+ #nav-drawer{position:fixed;inset:0 auto 0 0;width:min(85vw,var(--drawer-width));height:100vh;height:100dvh;z-index:var(--drawer-z-index);background:var(--panel);padding:var(--page-padding);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-100%);visibility:hidden;transition:transform var(--drawer-duration) ease,visibility 0s linear var(--drawer-duration)}
+ #nav-drawer.is-open{transform:translateX(0);visibility:visible;transition-delay:0s}
+ .drawer-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+ .drawer-header small{display:block}
+ #drawer-close{min-width:44px;min-height:44px;font-size:24px;padding:4px 10px}
+ #nav{display:flex;flex-direction:column;overflow:visible}
+ #nav button{white-space:normal}
+ #drawer-backdrop{display:block;position:fixed;inset:0;background:rgb(0 0 0 / 50%);z-index:var(--backdrop-z-index);opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--drawer-duration) ease,visibility 0s linear var(--drawer-duration)}
+ #drawer-backdrop.is-open{opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s}
+}
+@media(prefers-reduced-motion:reduce){#nav-drawer,#drawer-backdrop{transition:none}}
+
 @media(min-width:1024px){.menu-toggle{display:none}}
-</style><header><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button><div class="brand"><h1>Java Lab</h1><small class="brand-subtitle">Class VIII · Chapter 4 · Program Coding · Units I–III</small></div><button type="button" class="theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme" onclick="document.body.classList.toggle('dark')"><span aria-hidden="true">◐</span><span class="theme-label" aria-hidden="true">Theme</span></button></header><main><nav id="nav" aria-label="Learning modules"></nav><div id="view"></div></main><script>
+</style><header><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button><div class="brand"><h1>Java Lab</h1><small class="brand-subtitle">Class VIII · Chapter 4 · Program Coding · Units I–III</small></div><button type="button" class="theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme" onclick="document.body.classList.toggle('dark')"><span aria-hidden="true">◐</span><span class="theme-label" aria-hidden="true">Theme</span></button></header><main><div id="nav-drawer"><div class="drawer-header"><div><strong>Java Lab</strong><small>Learning modules</small></div><button id="drawer-close" type="button" aria-label="Close navigation">×</button></div><nav id="nav" aria-label="Learning modules"></nav></div><div id="view"></div></main><div id="drawer-backdrop" aria-hidden="true"></div><script>
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function highlight(s){return esc(s).replace(/(&quot;.*?&quot;|\/\/[^\n]*|\b(?:int|long|float|double|char|String|public|static|void|class|if|else|new|import|boolean|true|false)\b|\b\d+(?:\.\d+)?\b)/g,x=>`<span class="${x.startsWith('&quot;')?'str':x.startsWith('//')?'comment':/^\d/.test(x)?'num':'kw'}">${x}</span>`)}
 const code=s=>`<pre>${highlight(s)}</pre>`; const btn=(s,action,cls='')=>`<button class="${cls}" onclick="${action}">${s}</button>`;
@@ -64,28 +80,54 @@ const debug=[['Errors','Missing punctuation','int a=5\nSystem.out.println(a);','
 const complete=[['Arithmetic','Fill the operator to obtain remainder','int a=22,b=5;\nSystem.out.println(a ___ b);','%','2',''],['Scanner','Complete the Scanner object','Scanner sc=___ Scanner(System.in);\nSystem.out.println(sc.nextInt());','new','7','7'],['Conditions','Complete the comparison for adult age','int age=18;\nif(age ___ 18) System.out.println("Adult");','>=','Adult',''],['Math','Complete the method to find the larger number','System.out.println(Math.___(91,89));','max','91',''],['Arithmetic','Arrange statements in order: enter the statement numbers','2 1 3','2 1 3','',''],['Scanner','Write a program body to read two integers and print their sum','Scanner sc=new Scanner(System.in);\nint a=sc.nextInt(),b=sc.nextInt();\nSystem.out.println(a+b);','','11','5 6']];
 const sections=['Learn Concepts','Visualise Code','Predict the Output','Find the Error','Complete the Code','Coding Playground','Practice Questions','Chapter Revision','Mock Examination','My Progress'];let active=0,records=[],timer=null,examTimer=null;try{records=JSON.parse(localStorage.getItem('javaLabRecords')||'[]')}catch{}function record(topic,ok){records.push({topic,ok});try{localStorage.setItem('javaLabRecords',JSON.stringify(records))}catch{}}const norm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();function same(a,b){return norm(a)===norm(b)}function stats(){let t={};records.forEach(r=>{let x=t[r.topic]||=[0,0];x[0]++;x[1]+=r.ok?1:0});return t}function feedback(id,ok,msg){$(id).textContent=(ok?'✓ Correct! ':'Try again. ')+msg;$(id).style.borderColor=ok?'#059669':'#d97706'}
 const menuDesktop=window.matchMedia('(min-width: 1024px)');
+let drawerOpen=false,drawerScroll=0,drawerBodyStyle=null;
 function setMenuOpen(open,restoreFocus=false){
- const nav=$('nav'),toggle=$('menu-toggle');
+ const drawer=$('nav-drawer'),toggle=$('menu-toggle'),backdrop=$('drawer-backdrop'),header=document.querySelector('header'),view=$('view');
  open=Boolean(open)&&!menuDesktop.matches;
- nav.classList.toggle('is-open',open);
+ if(open===drawerOpen){drawer.inert=!menuDesktop.matches&&!open;return;}
+ drawerOpen=open;
+ drawer.classList.toggle('is-open',open);
+ backdrop.classList.toggle('is-open',open);
  toggle.setAttribute('aria-expanded',String(open));
  toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');
- if(restoreFocus&&!menuDesktop.matches)toggle.focus();
+ if(open){
+  drawerScroll=window.scrollY;
+  drawerBodyStyle=document.body.getAttribute('style');
+  Object.assign(document.body.style,{position:'fixed',top:-drawerScroll+'px',width:'100%',overflow:'hidden'});
+  drawer.inert=false;
+  drawer.setAttribute('role','dialog');drawer.setAttribute('aria-modal','true');drawer.setAttribute('aria-label','Learning modules');
+  $('drawer-close').focus({preventScroll:true});
+  header.inert=true;view.inert=true;
+ }else{
+  header.inert=false;view.inert=false;
+  drawer.removeAttribute('role');drawer.removeAttribute('aria-modal');drawer.removeAttribute('aria-label');
+  if(drawerBodyStyle===null)document.body.removeAttribute('style');else document.body.setAttribute('style',drawerBodyStyle);
+  window.scrollTo(0,drawerScroll);
+  if(restoreFocus&&!menuDesktop.matches)toggle.focus({preventScroll:true});
+  drawer.inert=!menuDesktop.matches;
+ }
 }
-$('menu-toggle').addEventListener('click',()=>{
- const open=$('menu-toggle').getAttribute('aria-expanded')!=='true';
- setMenuOpen(open);
- if(open){window.scrollTo(0,0);$('nav').querySelector('button.active')?.focus();}
-});
+$('menu-toggle').addEventListener('click',()=>setMenuOpen(!drawerOpen,true));
+$('drawer-close').addEventListener('click',()=>setMenuOpen(false,true));
+$('drawer-backdrop').addEventListener('click',()=>setMenuOpen(false,true));
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('nav').classList.contains('is-open')){e.preventDefault();setMenuOpen(false,true);}
+ if(!drawerOpen)return;
+ if(e.key==='Escape'){e.preventDefault();setMenuOpen(false,true);}
+ if(e.key==='Tab'){
+  const items=Array.from($('nav-drawer').querySelectorAll('button:not([disabled])'));
+  const first=items[0],last=items[items.length-1],focused=document.activeElement;
+  if(e.shiftKey&&(focused===first||!items.includes(focused))){e.preventDefault();last?.focus();}
+  else if(!e.shiftKey&&(focused===last||!items.includes(focused))){e.preventDefault();first?.focus();}
+ }
 });
 menuDesktop.addEventListener('change',()=>{
- const navFocused=$('nav').contains(document.activeElement),toggleFocused=document.activeElement===$('menu-toggle');
- setMenuOpen(false,!menuDesktop.matches&&navFocused);
- if(menuDesktop.matches&&toggleFocused)$('nav').querySelector('button.active')?.focus();
+ const focused=document.activeElement,inside=$('nav-drawer').contains(focused),toggleFocused=focused===$('menu-toggle');
+ setMenuOpen(false,!menuDesktop.matches&&inside);
+ if(menuDesktop.matches&&(toggleFocused||focused===$('drawer-close')))$('nav').querySelector('button.active')?.focus({preventScroll:true});
+ else if(!menuDesktop.matches&&inside)$('menu-toggle').focus({preventScroll:true});
 });
-function go(n){const fromMenu=$('nav').classList.contains('is-open');setMenuOpen(false,fromMenu);clearInterval(timer);active=n;$('nav').innerHTML=sections.map((s,i)=>btn((i+1)+'. '+s,`go(${i})`,i===n?'active':'')).join('');$('view').innerHTML=`<section><div class="tag">Chapter 4 / Module ${n+1}</div><h2>${sections[n]}</h2><div id="module"></div></section>`;[learn,visual,()=>quiz(predictions),debugUI,completeUI,play,()=>quiz(practice),revision,exam,progressUI][n]();window.scrollTo(0,0)}
+setMenuOpen(false);
+function go(n){const fromMenu=drawerOpen;setMenuOpen(false,fromMenu);clearInterval(timer);active=n;$('nav').innerHTML=sections.map((s,i)=>btn((i+1)+'. '+s,`go(${i})`,i===n?'active':'')).join('');$('view').innerHTML=`<section><div class="tag">Chapter 4 / Module ${n+1}</div><h2>${sections[n]}</h2><div id="module"></div></section>`;[learn,visual,()=>quiz(predictions),debugUI,completeUI,play,()=>quiz(practice),revision,exam,progressUI][n]();window.scrollTo(0,0)}
 function learn(){ $('module').innerHTML='<div class="flow"><b>Input</b> → <b>Process</b> → <b>Output</b></div>'+lessons.map((l,i)=>`<details><summary>${i+1}. ${l[0]} <small>${l[1]}</small></summary><p>${esc(l[2])}</p><p><b>Think of it as:</b> ${esc(l[3])}</p>${code(l[4])}<b>Expected output</b>${code(l[5])}<p>${esc(l[6])}</p><p><b>Watch out:</b> ${esc(l[7])}</p><label>${esc(l[8])}<input id="lc${i}"></label>${btn('Check',`checkLesson(${i})`)}<div class="feedback" id="lf${i}">Try the question first.</div></details>`).join('')}
 function checkLesson(i){let a=$('lc'+i).value;if(!a.trim())return;let l=lessons[i],ok=same(a,l[9])||same(a,l[9].replace('()',''));record(l[0],ok);feedback('lf'+i,ok,ok?'Well done.':l[6]+' Answer: '+l[9])}
 let vi=0,steps=[],step=-1;function sampleSelect(id,fn){return `<select id="${id}" onchange="${fn}">${samples.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('')}</select>`}function visual(){ $('module').innerHTML='<p>Follow the execution one statement at a time. Memory changes after each step.</p>'+sampleSelect('vs','loadVisual()')+'<label>Input values<input id="vin"></label><div class="controls">'+btn('Run','runVisual()','primary')+btn('Previous Step','move(-1)')+btn('Next Step','move(1)')+btn('Reset','loadVisual()')+'<label>Speed <select id="speed"><option value="1500">Slow</option><option value="700" selected>Normal</option><option value="250">Fast</option></select></label></div><div class="grid"><div><div id="vcode"></div><progress id="vp" value="0" max="1"></progress><div class="feedback" id="vmsg"></div></div><div><h3>Live memory</h3><div id="mem"></div><h3>Output console</h3><pre id="vout"></pre></div></div>';loadVisual()}
