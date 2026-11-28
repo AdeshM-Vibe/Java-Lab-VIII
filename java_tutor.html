@@ -67,6 +67,27 @@ body.dark #nav button.active{background:#9daaff;color:#17243a;border-color:#9daa
 #view .table-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto}
 #view .table-scroll table{min-width:280px}
 #view .table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* RWD-07: responsive learning typography */
+:root{
+ --font-ui:system-ui,sans-serif;
+ --font-code:ui-monospace,monospace;
+ --text-body:clamp(1rem,.975rem + .1vw,1.0625rem);
+ --text-h2:clamp(1.375rem,1.225rem + .6vw,1.75rem);
+ --text-h3:clamp(1.125rem,1.075rem + .2vw,1.25rem);
+ --text-code:clamp(.875rem,.85rem + .1vw,.9375rem);
+ --text-small:clamp(.8125rem,.7875rem + .1vw,.875rem);
+ --text-tag:clamp(.75rem,.725rem + .1vw,.8125rem);
+ --leading-body:1.65;
+ --leading-heading:1.25;
+ --leading-code:1.65;
+}
+#view{font-family:var(--font-ui);font-size:var(--text-body);line-height:var(--leading-body)}
+#view h2{font-size:var(--text-h2);line-height:var(--leading-heading)}
+#view h3{font-size:var(--text-h3);line-height:1.35}
+#view small{font-size:var(--text-small)}
+#view .tag{font-size:var(--text-tag)}
+#view button,#view select,#view input,#view textarea{font-size:1rem}
+#view pre,#view .code,#view .editor textarea{font-family:var(--font-code);font-size:var(--text-code);line-height:var(--leading-code)}
 </style><header><button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M6 6l12 12M18 6L6 18"/></svg></button><div class="brand"><h1>Java Lab</h1><small class="brand-subtitle">Class VIII · Chapter 4 · Program Coding · Units I–III</small></div><button type="button" class="theme-toggle" aria-label="Toggle colour theme" title="Toggle colour theme" onclick="document.body.classList.toggle('dark')"><span aria-hidden="true">◐</span><span class="theme-label" aria-hidden="true">Theme</span></button></header><main><div id="nav-drawer"><div class="drawer-header"><div><strong>Java Lab</strong><small>Learning modules</small></div><button id="drawer-close" type="button" aria-label="Close navigation">×</button></div><div class="sidebar-heading" aria-hidden="true">Learning Modules</div><nav id="nav" aria-label="Learning modules"></nav></div><div id="view"></div></main><div id="drawer-backdrop" aria-hidden="true"></div><script>
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function highlight(s){return esc(s).replace(/(&quot;.*?&quot;|\/\/[^\n]*|\b(?:int|long|float|double|char|String|public|static|void|class|if|else|new|import|boolean|true|false)\b|\b\d+(?:\.\d+)?\b)/g,x=>`<span class="${x.startsWith('&quot;')?'str':x.startsWith('//')?'comment':/^\d/.test(x)?'num':'kw'}">${x}</span>`)}
