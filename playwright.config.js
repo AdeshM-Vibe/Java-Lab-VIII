@@ -1,0 +1,1 @@
+const {defineConfig}=require('@playwright/test');module.exports=defineConfig({testDir:'./tests',testMatch:'**/*.spec.js',use:{viewport:{width:1366,height:768}},projects:['chromium','firefox','webkit'].map(browserName=>({name:browserName,use:{browserName}}))});
