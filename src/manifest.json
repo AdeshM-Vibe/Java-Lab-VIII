@@ -1,0 +1,22 @@
+{
+  "styles": [
+    "src/styles/base.css",
+    "src/styles/layout.css",
+    "src/styles/components.css",
+    "src/styles/modules.css",
+    "src/styles/accessibility.css"
+  ],
+  "scripts": [
+    "src/legacy-app.js",
+    "src/data/samples.js",
+    "src/data/lessons.js",
+    "src/data/question-factory.js",
+    "src/data/predictions.js",
+    "src/data/practice-questions.js",
+    "src/data/debug-exercises.js",
+    "src/data/completion-exercises.js",
+    "src/legacy-interface.js",
+    "src/data/exam-questions.js",
+    "src/legacy-exam-progress.js"
+  ]
+}

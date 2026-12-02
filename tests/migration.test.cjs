@@ -1,0 +1,12 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {execFileSync}=require('node:child_process');
+const read=p=>fs.readFileSync(p,'utf8');
+const m=JSON.parse(read('src/manifest.json'));
+const html=read('java_tutor.html');
+test('all manifest fragments exist',()=>{for(const p of [...m.styles,...m.scripts])assert.ok(fs.statSync(p).isFile())});
+test('CSS order and content',()=>assert.equal(m.styles.map(read).join(''),html.split('<style>')[1].split('</style>')[0]));
+test('JavaScript order and content',()=>assert.equal(m.scripts.map(read).join(''),html.split('<script>')[1].split('</script>')[0]));
+test('JavaScript syntax',()=>assert.doesNotThrow(()=>new Function(m.scripts.map(read).join(''))));
+test('assembly check twice',()=>{for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/assemble.mjs','--check'])});

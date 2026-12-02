@@ -1,0 +1,125 @@
+/* RWD-09: interactive question layouts */
+#view .question-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--layout-gap);min-width:0}
+#view .question-layout>*{min-width:0;max-width:100%}
+#view .question-toolbar,#view .question-actions,#view .question-navigation{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#view .question-toolbar label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%}
+#view .question-position{font-weight:600;margin-bottom:4px}
+#view .question-progress progress{display:block}
+#view .question-body h3{margin:0 0 .65rem}
+#view .question-body pre{margin-block:.65rem 0}
+#view .answer-area{display:grid;gap:6px}
+#view .answer-area label{font-weight:600}
+#view .answer-area textarea{resize:vertical}
+#view .answer-area .code-answer{font-family:var(--font-code);line-height:var(--leading-code);min-height:150px;white-space:pre;overflow:auto}
+#view .question-feedback{margin:0}
+#view .question-explanation:empty{min-height:0}
+#view .question-navigation{border-top:1px solid var(--line);padding-top:12px}
+#view .question-layout button{min-height:44px}
+@media(max-width:767px){#view .question-actions .primary{width:100%}#view .question-navigation button{flex:1 1 120px}}
+/* RWD-10: responsive revision and flashcards */
+#view .revision-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--layout-gap)}
+#view .revision-section{min-width:0;max-width:100%}
+#view .flashcard-panel{width:100%;max-width:720px;margin-inline:auto;display:grid;gap:12px}
+#view .flashcard-face{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;width:100%;min-height:clamp(180px,28vw,260px);padding:var(--card-padding);border-radius:var(--card-radius);background:var(--bg);border-color:var(--accent);overflow-wrap:anywhere;text-align:center}
+#view .flashcard-text{font-size:var(--text-h3);font-weight:600;max-width:100%}
+#view .flashcard-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}
+#view .revision-layout button,#view .revision-layout summary,#view .revision-checklist label{min-height:44px}
+#view .revision-layout button:focus-visible,#view .revision-layout summary:focus-visible,#view .revision-checklist label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+#view .revision-layout button:disabled{opacity:.55;cursor:not-allowed}
+#view .revision-checklist{display:grid;gap:8px}
+#view .revision-checklist label{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+#view .revision-checklist input{width:20px;height:20px;flex-shrink:0;accent-color:var(--accent)}
+#view .revision-checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+#view .revision-program{border:1px solid var(--line);border-radius:var(--card-radius);padding:0 12px}
+#view .revision-program summary{padding:10px 0;overflow-wrap:anywhere}
+#view .revision-program[open] summary{border-bottom:1px solid var(--line)}
+#view .revision-program pre,#view .revision-syntax pre{white-space:pre;overflow-wrap:normal;overflow-x:auto}
+#view .revision-syntax h3{margin-top:0}
+/* RWD-11: responsive progress dashboard */
+#view .progress-dashboard{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--layout-gap)}
+#view .dashboard-section{min-width:0;max-width:100%}
+#view .dashboard-section h3{margin-top:0}
+#view .mastery-card{display:grid;gap:8px;min-width:0}
+#view .mastery-card progress{width:100%;accent-color:var(--mastery-color,var(--accent))}
+#view .dashboard-toolbar,#view .mastery-heading,#view .accuracy-summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#view .mastery-heading{justify-content:space-between}
+#view .mastery-heading strong{min-width:0;overflow-wrap:anywhere}
+#view .mastery-percent{font-weight:700;font-variant-numeric:tabular-nums}
+#view .mastery-strong{--mastery-color:#16803d}
+#view .mastery-developing{--mastery-color:var(--accent)}
+#view .mastery-revision{--mastery-color:#b45309}
+body.dark #view .mastery-strong{--mastery-color:#4ade80}
+body.dark #view .mastery-revision{--mastery-color:#fbbf24}
+#view .mastery-status{color:var(--mastery-color);font-weight:600}
+#view .accuracy-ring{width:112px;height:112px;flex-shrink:0}
+#view .accuracy-detail{flex:1 1 180px;min-width:0}
+#view .accuracy-detail progress{accent-color:var(--accent)}
+#view .dashboard-empty{padding:var(--card-padding);background:var(--bg);border-radius:var(--card-radius)}
+#view .revision-priority{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#view .revision-priority:last-child{border-bottom:0}
+#view .progress-dashboard button,#view .progress-dashboard select{min-height:44px}
+#view .progress-dashboard button:focus-visible,#view .progress-dashboard select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#view .clear-progress{border-color:var(--line);color:var(--ink)}
+#view .clear-progress:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:767px){#view .dashboard-toolbar select,#view .clear-progress{width:100%}}
+
+/* RWD-12: responsive editor */
+#view .editor{grid-template-columns:auto minmax(0,1fr);height:clamp(260px,45vh,480px);height:clamp(260px,45dvh,480px);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#view .editor pre,#view .editor textarea{font:16px/1.65 var(--font-code);padding:12px;margin:0;border:0;min-height:0;height:100%;white-space:pre;overflow-wrap:normal;tab-size:4;border-radius:0}
+#view .editor pre{overflow:hidden;min-width:3ch;background:#1e293b;color:#aabbd0;padding-inline:8px}
+#view .editor textarea{resize:none;overflow:auto;background:#101b30;color:#dbeafe}
+#view .editor textarea:focus-visible{outline:2px solid #9daaff;outline-offset:-2px}
+/* RWD-13: execution panels */
+#view .coding-layout{display:grid;gap:var(--layout-gap);grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+#view .coding-layout>*{min-width:0}
+#view .coding-panel{min-width:0;margin:0}
+#view .coding-panel h3{margin-top:0}
+#view .coding-stack{display:grid;gap:var(--layout-gap);min-width:0}
+#view #vcode pre{white-space:pre;overflow-wrap:normal;overflow:auto}
+#view .trace-line{display:block;border-left:3px solid transparent;padding-left:6px;min-width:max-content}
+#view .trace-line.current{border-left-color:#fbbf24}
+#view .changed-value{font-weight:700;color:var(--accent)}
+#view .console{white-space:pre-wrap;min-height:75px}
+#view .console-error{color:#fca5a5}
+/* RWD-14: execution toolbar */
+#view .execution-toolbar{position:sticky;top:calc(var(--actual-header-height,var(--header-height)) + 4px);z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-block:12px}
+#view .execution-toolbar button,#view .execution-toolbar select,#view .play-actions button,#view .editor-heading button{min-height:44px}
+#view .execution-toolbar button:disabled{opacity:.5;cursor:not-allowed}
+#view .execution-toolbar label{display:flex;align-items:center;gap:6px}
+#view .visual-layout{display:flex;flex-direction:column}
+@media(max-width:767px){#view .execution-toolbar{top:auto;bottom:0;order:2;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));margin-bottom:0}#view .execution-toolbar button{flex:1 1 65px}#view .execution-toolbar label{flex:1 1 100px}}
+@media(max-height:420px){#view .execution-toolbar{position:static}}
+/* RWD-15: playground */
+#view .editor-heading,#view .play-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#view .play-actions button{flex:1 1 100px}
+#view .coding-field{display:grid;gap:6px;margin-block:10px}
+#view .coding-field select{width:100%}
+#view .coding-status{font-weight:600;overflow-wrap:anywhere}
+
+/* RWD-16–18: responsive examination */
+#view .exam-statusbar{position:sticky;top:var(--actual-header-height,var(--header-height));z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+#view .exam-statusbar strong{font-size:1.4rem;font-variant-numeric:tabular-nums}
+#view .exam-statusbar[data-time="warning"] #clock{color:#b45309}
+#view .exam-statusbar[data-time="critical"] #clock{color:#dc2626}
+body.dark #view .exam-statusbar[data-time="warning"] #clock{color:#fbbf24}
+body.dark #view .exam-statusbar[data-time="critical"] #clock{color:#fca5a5}
+#view .exam-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--layout-gap);align-items:start}
+#view .exam-layout>*{min-width:0}
+#view .exam-palette{grid-row:1}
+#view .exam-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px;margin-block:10px}
+#view .exam-buttons button{min-height:44px;padding:4px;font-weight:600}
+#view .exam-buttons button[data-status="answered"]{background:#166534;color:white}
+#view .exam-buttons button[data-status="flagged"]{background:#92400e;color:white}
+#view .exam-buttons button[data-status="both"]{background:#6d28d9;color:white}
+#view .exam-buttons button[aria-current="true"]{outline:3px solid var(--accent);outline-offset:1px}
+#view .exam-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#view .exam-actions button{flex:1 1 120px;min-height:44px}
+#view .exam-answer{font-size:16px;resize:vertical}
+#view .exam-mono{font-family:var(--font-code)}
+#view .exam-review summary{padding:10px 0;overflow-wrap:anywhere}
+#view .exam-review[hidden]{display:none}
+#view .exam-ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--score),var(--line) 0);margin:12px auto}
+#view .exam-ring span{display:grid;place-items:center;width:108px;height:108px;border-radius:50%;background:var(--panel);font-size:1.4rem;font-weight:700}
+#view .exam-confirm{border:2px solid var(--accent);padding:12px;border-radius:10px;margin-top:12px}
+@media(min-width:1100px){#view .exam-layout{grid-template-columns:minmax(0,1fr) minmax(210px,30%)}#view .exam-palette{grid-column:2;grid-row:1}#view .exam-question{grid-column:1;grid-row:1}}
+@media(max-height:420px){#view .exam-statusbar{position:static}}

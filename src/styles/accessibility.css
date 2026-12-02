@@ -1,0 +1,35 @@
+/* RWD-19–21: shared accessibility and appearance */
+:root{--touch-target:44px;--control-gap:8px;--focus:#4355bd;--success:#166534;--warning:#92400e;--error:#b91c1c;--control-border:#64748b}
+body.dark{--focus:#c4b5fd;--success:#4ade80;--warning:#fbbf24;--error:#fca5a5;--control-border:#8292aa}
+button,select,input:not([type=checkbox]):not([type=radio]),summary{min-height:var(--touch-target)}
+button{min-width:var(--touch-target)}
+button,select,input:not([type=checkbox]),textarea{border-color:var(--control-border)}
+summary{padding-block:10px}
+button:disabled{opacity:.55;cursor:not-allowed}
+:where(button,select,input,textarea,summary,a,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header :focus-visible{outline-color:white}
+#view .editor textarea:focus-visible{outline:3px solid #c4b5fd;outline-offset:-3px}
+#view .exam-buttons button:focus-visible{outline:3px dashed var(--focus);outline-offset:3px}
+#view .exam-buttons{gap:8px}
+#view .feedback[data-result=correct]{border-color:var(--success)}
+#view .feedback[data-result=incorrect]{border-color:var(--warning)}
+#view .mastery-strong{--mastery-color:var(--success)}
+#view .mastery-revision{--mastery-color:var(--warning)}
+#view .exam-statusbar[data-time=warning] #clock{color:var(--warning)}
+#view .exam-statusbar[data-time=critical] #clock{color:var(--error)}
+.skip-link{position:fixed;top:4px;left:8px;z-index:150;transform:translateY(-200%);background:var(--panel);color:var(--ink);padding:10px 14px;border:2px solid var(--focus);border-radius:8px}
+.skip-link:focus{transform:none}
+.theme-settings{position:relative;flex-shrink:0;margin:0}
+.theme-settings summary{list-style:none;display:flex;align-items:center;justify-content:center;min-width:44px;padding:6px 10px;border:1px solid #c9d5ff;border-radius:9px}
+.theme-settings summary::-webkit-details-marker{display:none}
+.theme-options{position:absolute;right:0;top:100%;width:160px;background:var(--panel);color:var(--ink);border:1px solid var(--control-border);border-radius:9px;padding:8px;box-shadow:0 4px 12px #0003}
+.theme-options label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+.theme-options input{accent-color:var(--accent)}
+#view :is(h2,h3,[tabindex]){scroll-margin-top:12px;scroll-margin-bottom:100px}
+#view .exam-question :is(h3,textarea,button){scroll-margin-top:150px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#nav-drawer,#drawer-backdrop{transition:none}}
+/* RWD-22: final accessibility refinements */
+#view .question-toolbar,#view .question-actions,#view .question-navigation,#view .controls,#view .exam-actions{gap:var(--control-gap)}
+#view pre[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#view .exam-confirm button{scroll-margin-bottom:100px}
+@media(hover:none){button:hover:not(.active){border-color:var(--control-border);color:var(--ink)}button.primary:hover{color:white}}
