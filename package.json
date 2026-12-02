@@ -2,7 +2,10 @@
   "private": true,
   "scripts": {
     "test": "node tests/simulator.test.cjs",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "build": "node scripts/assemble.mjs",
+    "build:check": "node scripts/assemble.mjs --check",
+    "test:migration": "node --test tests/migration.test.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0"

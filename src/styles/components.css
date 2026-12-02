@@ -1,0 +1,30 @@
+/* RWD-07: responsive learning typography */
+:root{
+ --font-ui:system-ui,sans-serif;
+ --font-code:ui-monospace,monospace;
+ --text-body:clamp(1rem,.975rem + .1vw,1.0625rem);
+ --text-h2:clamp(1.375rem,1.225rem + .6vw,1.75rem);
+ --text-h3:clamp(1.125rem,1.075rem + .2vw,1.25rem);
+ --text-code:clamp(.875rem,.85rem + .1vw,.9375rem);
+ --text-small:clamp(.8125rem,.7875rem + .1vw,.875rem);
+ --text-tag:clamp(.75rem,.725rem + .1vw,.8125rem);
+ --leading-body:1.65;
+ --leading-heading:1.25;
+ --leading-code:1.65;
+}
+#view{font-family:var(--font-ui);font-size:var(--text-body);line-height:var(--leading-body)}
+#view h2{font-size:var(--text-h2);line-height:var(--leading-heading)}
+#view h3{font-size:var(--text-h3);line-height:1.35}
+#view small{font-size:var(--text-small)}
+#view .tag{font-size:var(--text-tag)}
+#view button,#view select,#view input,#view textarea{font-size:1rem}
+#view pre,#view .code,#view .editor textarea{font-family:var(--font-code);font-size:var(--text-code);line-height:var(--leading-code)}
+/* RWD-08: adaptive cards and grids */
+:root{--card-radius:15px;--grid-min-standard:240px;--grid-min-compact:140px;--grid-min-wide:320px}
+#view .grid{--grid-min:var(--grid-min-standard);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--grid-min)),1fr));gap:var(--layout-gap);align-items:stretch}
+#view .grid--compact{--grid-min:var(--grid-min-compact)}
+#view .grid--wide{--grid-min:var(--grid-min-wide);align-items:start}
+#view .card{border-radius:var(--card-radius);min-width:0;max-width:100%}
+#view .grid>.card{margin-bottom:0}
+#view .card--stat{display:flex;flex-direction:column;justify-content:center}
+#view .card--stat h2{margin-block:.35rem 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
