@@ -1,0 +1,1 @@
+function stats(){let t={};records.forEach(r=>{let x=t[r.topic]||=[0,0];x[0]++;x[1]+=r.ok?1:0});return t}

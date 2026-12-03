@@ -1,0 +1,1 @@
+export const assemble = (read)=>{const m=JSON.parse(read("src/manifest.json"));return read("src/shell.html").replace("@@CSS@@",()=>m.styles.map(read).join("")).replace("@@JS@@",()=>m.scripts.map(read).join(""))};

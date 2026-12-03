@@ -1,0 +1,1 @@
+const sections=['Learn Concepts','Visualise Code','Predict the Output','Find the Error','Complete the Code','Coding Playground','Practice Questions','Chapter Revision','Mock Examination','My Progress'];let active=0;
