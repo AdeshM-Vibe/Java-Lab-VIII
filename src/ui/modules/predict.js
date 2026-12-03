@@ -1,0 +1,1 @@
+function predictUI(){quiz(predictions)}

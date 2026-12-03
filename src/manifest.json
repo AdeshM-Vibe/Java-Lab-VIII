@@ -7,7 +7,10 @@
     "src/styles/accessibility.css"
   ],
   "scripts": [
-    "src/legacy-app.js",
+    "src/app/appearance.js",
+    "src/ui/shared/accessibility.js",
+    "src/ui/shared/dom.js",
+    "src/ui/shared/code-display.js",
     "src/core/java-engine.js",
     "src/data/samples.js",
     "src/data/lessons.js",
@@ -16,13 +19,28 @@
     "src/data/practice-questions.js",
     "src/data/debug-exercises.js",
     "src/data/completion-exercises.js",
-    "src/legacy-state.js",
+    "src/app/state.js",
     "src/core/storage.js",
     "src/core/assessment.js",
     "src/core/storage-stats.js",
-    "src/legacy-interface.js",
+    "src/ui/shared/feedback.js",
+    "src/app/navigation.js",
+    "src/ui/modules/learn.js",
+    "src/ui/shared/sample-select.js",
+    "src/ui/modules/visualise.js",
+    "src/ui/shared/question-progress.js",
+    "src/ui/controllers/quiz-controller.js",
+    "src/ui/modules/predict.js",
+    "src/ui/modules/practice.js",
+    "src/ui/modules/debug.js",
+    "src/ui/modules/complete.js",
+    "src/ui/modules/playground.js",
+    "src/ui/modules/revision.js",
     "src/data/exam-questions.js",
     "src/core/exam-engine.js",
-    "src/legacy-exam-progress.js"
+    "src/ui/controllers/exam-controller.js",
+    "src/ui/modules/exam.js",
+    "src/ui/modules/progress.js",
+    "src/app/bootstrap.js"
   ]
 }

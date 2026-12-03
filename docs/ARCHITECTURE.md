@@ -7,3 +7,6 @@ Phase 7B extracts core logic; 7C extracts interfaces; 7D establishes permanent b
 
 ## Phase 7B
 Core files retain classic-script ordering. java-engine and assessment are independent; storage and storage-stats share the original records binding. The exam-engine retains UI coordination until Phase 7C. legacy-state holds navigation state; timer declarations remain adjacent to records initialization for minimal source changes. The standalone script differs only by splitting the original combined let declaration. No behavior changes intended. Pure assembly is exported from scripts/assembly.mjs; CLI remains scripts/assemble.mjs.
+
+## Phase 7C
+Classic script manifest now separates application, shared UI, ten module interfaces and controllers. Exam core owns session, deadline, grading and totals; controller owns scheduling and DOM coordination. Storage owns clearStoredRecords. Legacy fragments removed. Inline handlers retained.

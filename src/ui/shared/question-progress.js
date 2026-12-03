@@ -1,0 +1,1 @@
+function questionProgress(index,total,label){return `<div class="question-progress"><div class="question-position">${label} ${index+1} of ${total}</div><progress aria-label="${label} position" value="${index+1}" max="${total}"></progress></div>`}
