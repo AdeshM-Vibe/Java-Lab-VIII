@@ -1,0 +1,10 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const read=p=>fs.readFileSync('src/core/'+p,'utf8');
+const ctx=vm.createContext({});vm.runInContext(read('java-engine.js'),ctx);const execute=ctx.execute;
+test('integer division',()=>assert.equal(execute('System.out.println(5/2);').out,'2\n'));
+test('trace and environment',()=>{const r=execute('int a=2; a++; System.out.println(a);');assert.equal(r.out,'3\n');assert.equal(r.env.a.v,3);assert.ok(r.trace.length>=3)});
+test('isolated executions',()=>{execute('int a=1;');assert.throws(()=>execute('System.out.println(a);'),/Unknown variable/)});
+test('division by zero',()=>assert.throws(()=>execute('System.out.println(1/0);'),/division by zero/));

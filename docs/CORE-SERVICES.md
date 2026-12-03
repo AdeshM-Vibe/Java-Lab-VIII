@@ -1,0 +1,2 @@
+# Core services
+`execute(source,input)` returns out, trace, env. `same(a,b)` retains legacy normalization. `record(topic,ok)` and `stats()` retain the javaLabRecords key and schema. `exam-engine.js` contains existing exam lifecycle and presentation functions, including the visibility listener; it depends on examQs, execute, same, record, DOM helpers and timer state. Progress UI remains legacy. No ES module conversion or student data migration. Run npm run test:core for direct source tests.

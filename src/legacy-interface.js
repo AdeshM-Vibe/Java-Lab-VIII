@@ -1,4 +1,4 @@
-const sections=['Learn Concepts','Visualise Code','Predict the Output','Find the Error','Complete the Code','Coding Playground','Practice Questions','Chapter Revision','Mock Examination','My Progress'];let active=0,records=[],timer=null,examTimer=null;try{records=JSON.parse(localStorage.getItem('javaLabRecords')||'[]')}catch{}function record(topic,ok){records.push({topic,ok});try{localStorage.setItem('javaLabRecords',JSON.stringify(records))}catch{}}const norm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();function same(a,b){return norm(a)===norm(b)}function stats(){let t={};records.forEach(r=>{let x=t[r.topic]||=[0,0];x[0]++;x[1]+=r.ok?1:0});return t}function feedback(id,ok,msg){$(id).textContent=(ok?'✓ Correct! ':'Try again. ')+msg;$(id).dataset.result=ok?'correct':'incorrect'}
+function feedback(id,ok,msg){$(id).textContent=(ok?'✓ Correct! ':'Try again. ')+msg;$(id).dataset.result=ok?'correct':'incorrect'}
 const appHeader=document.querySelector('header');
 function measureHeader(){document.documentElement.style.setProperty('--actual-header-height',Math.ceil(appHeader.getBoundingClientRect().height)+'px');}
 measureHeader();

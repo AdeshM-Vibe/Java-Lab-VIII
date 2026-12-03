@@ -8,6 +8,7 @@
   ],
   "scripts": [
     "src/legacy-app.js",
+    "src/core/java-engine.js",
     "src/data/samples.js",
     "src/data/lessons.js",
     "src/data/question-factory.js",
@@ -15,8 +16,13 @@
     "src/data/practice-questions.js",
     "src/data/debug-exercises.js",
     "src/data/completion-exercises.js",
+    "src/legacy-state.js",
+    "src/core/storage.js",
+    "src/core/assessment.js",
+    "src/core/storage-stats.js",
     "src/legacy-interface.js",
     "src/data/exam-questions.js",
+    "src/core/exam-engine.js",
     "src/legacy-exam-progress.js"
   ]
 }

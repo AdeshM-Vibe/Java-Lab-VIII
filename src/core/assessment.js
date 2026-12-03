@@ -1,0 +1,1 @@
+const norm=s=>String(s).trim().replace(/\s+/g,' ').toLowerCase();function same(a,b){return norm(a)===norm(b)}
