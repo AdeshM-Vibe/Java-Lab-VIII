@@ -1,0 +1,2 @@
+function highlight(s){return esc(s).replace(/(&quot;.*?&quot;|\/\/[^\n]*|\b(?:int|long|float|double|char|String|public|static|void|class|if|else|new|import|boolean|true|false)\b|\b\d+(?:\.\d+)?\b)/g,x=>`<span class="${x.startsWith('&quot;')?'str':x.startsWith('//')?'comment':/^\d/.test(x)?'num':'kw'}">${x}</span>`)}
+const code=s=>`<pre tabindex="0" role="region" aria-label="Java code">${highlight(s)}</pre>`; const btn=(s,action,cls='')=>`<button type="button" class="${cls}" onclick="${action}">${s}</button>`;

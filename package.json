@@ -6,7 +6,8 @@
     "build": "node scripts/assemble.mjs",
     "build:check": "node scripts/assemble.mjs --check",
     "test:migration": "node --test tests/migration.test.cjs",
-    "test:core": "node --test tests/unit/*.test.cjs"
+    "test:core": "node --test tests/unit/*.test.cjs",
+    "test:integration": "node --test tests/integration/*.test.cjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.51.0"
