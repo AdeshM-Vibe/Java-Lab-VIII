@@ -1,0 +1,40 @@
+name: Development Bootstrap
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bootstrap:
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Runtime versions
+        run: |
+          node --version
+          npm --version
+      - name: npm registry connectivity
+        run: npm ping --registry=https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=30000
+      - name: Standalone consistency
+        if: always()
+        run: npm run build:check
+      - name: Migration tests
+        if: always()
+        run: npm run test:migration
+      - name: Core tests
+        if: always()
+        run: npm run test:core
+      - name: Integration tests
+        if: always()
+        run: npm run test:integration
+      - name: Strict simulator regression (known failures retained)
+        if: always()
+        run: npm test
